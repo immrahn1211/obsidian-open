@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Obsidian 열기</title>
+<style>
+  :root{color-scheme:light dark}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+       font:17px/1.5 -apple-system,system-ui,sans-serif;background:#1e1b2e;color:#f2f0ff;text-align:center}
+  main{padding:24px;max-width:520px}
+  a.btn{display:inline-block;margin:18px 0 10px;padding:16px 28px;border-radius:14px;
+        background:#7c5cff;color:#fff;font-weight:700;text-decoration:none;font-size:19px}
+  p.path{font-size:13px;opacity:.7;word-break:break-all}
+</style>
+</head>
+<body>
+<main>
+  <div id="msg">Obsidian으로 넘어가는 중…</div>
+  <a class="btn" id="go" href="#">Obsidian에서 열기</a>
+  <p class="path" id="path"></p>
+</main>
+<script>
+{
+  // 이 볼트만 연다. 경로는 주소의 # 뒤에 있으며, # 뒤는 서버로 전송되지 않는다.
+  const VAULT = 'ahnsooyong';
+  let p = '';
+  try { p = decodeURIComponent(location.hash.slice(1)); } catch (e) { p = ''; }
+  p = p.replace(/^\/+/, '');
+  const ok = p && !p.split('/').includes('..');
+  const go = document.getElementById('go');
+  if (ok) {
+    const url = 'obsidian://open?vault=' + encodeURIComponent(VAULT) + '&file=' + encodeURIComponent(p);
+    go.href = url;
+    document.getElementById('path').textContent = p;
+    location.href = url;
+    document.getElementById('msg').textContent = '안 넘어가면 아래 버튼을 누르세요.';
+  } else {
+    go.style.display = 'none';
+    document.getElementById('msg').textContent = '열 파일 경로가 없습니다.';
+  }
+}
+</script>
+</body>
+</html>
